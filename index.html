@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Интеллект-карта – План ЕГЭ</title>
+  <style>
+    /* --- БАЗОВЫЕ ПЕРЕМЕННЫЕ И ТЕМЫ --- */
+    :root {
+      --bg-main: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-splash: #ffffff;
+      --bg-bank: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --success: #10b981;
+      --success-bg: #d1fae5;
+      --error: #ef4444;
+      --error-bg: #fee2e2;
+      --border: #e2e8f0;
+      --line-color: #cbd5e1;
+      
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --shadow-top: 0 -4px 10px rgba(0, 0, 0, 0.05);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    [data-theme="dark"] {
+      --bg-main: #0f172a;
+      --bg-surface: #1e293b;
+      --bg-splash: #0f172a;
+      --bg-bank: #0f172a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.15);
+      --error: #ef4444;
+      --error-bg: rgba(239, 68, 68, 0.15);
+      --border: #334155;
+      --line-color: #475569;
+      
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+      --shadow-top: 0 -4px 10px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.4;
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* --- СТАРТОВЫЙ ЭКРАН --- */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      background-color: var(--bg-splash);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 1.5rem;
+      text-align: center;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+      overflow: hidden;
+    }
+    #splash-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .splash-icon {
+      width: clamp(50px, 12vh, 80px);
+      height: clamp(50px, 12vh, 80px);
+      color: var(--accent);
+      margin-bottom: clamp(1rem, 3vh, 1.5rem);
+      flex-shrink: 0;
+    }
+    .splash-title {
+      font-size: clamp(1.2rem, 6vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: clamp(0.5rem, 2vh, 1rem);
+      line-height: 1.2;
+      word-break: normal;
+      hyphens: none;
+    }
+    .splash-desc {
+      font-size: clamp(0.85rem, 3vw, 1.1rem);
+      color: var(--text-muted);
+      margin-bottom: clamp(1.5rem, 4vh, 2.5rem);
+      max-width: 500px;
+      line-height: 1.5;
+    }
+    .btn-start {
+      background-color: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: clamp(0.8rem, 2vh, 1rem) clamp(2rem, 6vw, 3rem);
+      font-size: clamp(0.95rem, 3vw, 1.1rem);
+      font-weight: 700;
+      border-radius: 99px;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      animation: pulse 2s infinite;
+      transition: transform 0.2s ease;
+    }
+    .btn-start:active { transform: scale(0.95); }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4); }
+      70% { box-shadow: 0 0 0 15px rgba(37, 99, 235, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+    }
+
+    [data-theme="dark"] .btn-start { animation: pulse-dark 2s infinite; }
+    @keyframes pulse-dark {
+      0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+      70% { box-shadow: 0 0 0 15px rgba(59, 130, 246, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+    }
+
+    /* --- ОСНОВНОЙ ИНТЕРФЕЙС --- */
+    #app-ui {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.5s ease 0.2s, visibility 0.5s ease 0.2s;
+    }
+    #app-ui.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Шапка */
+    .header {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: env(safe-area-inset-top, 15px) 15px 10px;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
+    .header-title-box {
+      flex: 1;
+      min-width: 0;
+      margin-right: 10px;
+    }
+    .header-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-controls {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .btn-icon {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+    .btn-icon:active { transform: scale(0.9); }
+    .btn-blue {
+      background-color: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-blue svg { stroke: #fff; fill: none; }
+    
+    .btn-nav-plan {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Инструкция и переключатель режима */
+    .instruction-bar {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      padding: 10px 15px;
+      flex-shrink: 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: padding 0.3s ease;
+    }
+    .instruction-bar.compact {
+      padding: 6px 15px;
+      justify-content: center;
+    }
+    
+    .instruction-text {
+      flex: 1;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: left;
+      transition: opacity 0.3s ease, max-height 0.3s ease, margin 0.3s ease;
+      max-height: 50px;
+      overflow: hidden;
+      opacity: 1;
+    }
+    .instruction-text.hidden {
+      display: none; 
+    }
+    
+    .mode-toggle {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 99px;
+      padding: 3px;
+      flex-shrink: 0;
+      margin: 0 auto;
+    }
+    [data-theme="dark"] .mode-toggle {
+      background: rgba(0, 0, 0, 0.3);
+    }
+    .mode-btn {
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border-radius: 99px;
+      cursor: pointer;
+      color: var(--accent);
+      transition: all 0.2s;
+      user-select: none;
+    }
+    .mode-btn.active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (max-width: 500px) {
+      .instruction-bar:not(.compact) {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+      .instruction-text {
+        text-align: center;
+      }
+      .mode-toggle {
+        justify-content: center;
+        align-self: center;
+      }
+    }
+
+    /* --- РАБОЧАЯ ЗОНА: ДЕРЕВО ПЛАНА --- */
+    .workspace {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 15px 40px;
+      -webkit-overflow-scrolling: touch;
+      position: relative;
+    }
+
+    .tree-root {
+      background-color: var(--text-main);
+      color: var(--bg-surface);
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Кнопки справки (Tooltips) */
+    .info-toggle {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: inherit;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+    .tree-root .info-toggle { color: var(--bg-surface); }
+    .category-title .info-toggle { background: var(--accent-soft); color: var(--accent); }
+    .slot-content .info-toggle { background: var(--accent-soft); color: var(--accent); margin-left: 10px; }
+    
+    .info-toggle:hover, .info-toggle:active {
+      transform: scale(1.1);
+      background: var(--accent);
+      color: #fff;
+    }
+    .info-toggle svg { width: 16px; height: 16px; }
+
+    /* Панель с текстом справки */
+    .info-panel {
+      display: none;
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      padding: 14px 20px;
+      font-size: 0.95rem;
+      border-radius: var(--radius-md);
+      margin-bottom: 15px;
+      border-left: 4px solid var(--accent);
+      box-shadow: var(--shadow-lg);
+      animation: fadeInDown 0.2s ease;
+      max-width: 600px;
+      line-height: 1.5;
+    }
+    .info-panel.active { display: block; }
+    .info-panel.root-info { margin-left: 20px; background-color: var(--accent-soft); }
+    .tree-category .info-panel { margin-left: 25px; position: relative; z-index: 2; }
+    .category-title-wrapper .info-panel { margin-left: 0; margin-top: 5px; }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tree-container {
+      position: relative;
+      margin-left: 20px;
+      padding-left: 20px;
+      border-left: 2px solid var(--line-color);
+    }
+
+    .tree-category {
+      position: relative;
+      margin-bottom: 25px;
+    }
+    .tree-category::before {
+      content: '';
+      position: absolute;
+      left: -20px;
+      top: 15px;
+      width: 20px;
+      height: 2px;
+      background-color: var(--line-color);
+    }
+
+    /* Маскировка лишних "хвостов" вертикальных линий */
+    .tree-category:last-child::after {
+      content: '';
+      position: absolute;
+      left: -22px;
+      top: 17px;
+      bottom: -200px;
+      width: 6px;
+      background-color: var(--bg-main);
+    }
+    
+    .slot-wrapper:last-child::after {
+      content: '';
+      position: absolute;
+      left: -27px;
+      top: calc(50% + 1px);
+      bottom: -100px;
+      width: 6px;
+      background-color: var(--bg-main);
+    }
+
+    .category-title {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .category-title-wrapper {
+      position: relative;
+      z-index: 2;
+      margin-bottom: 10px;
+    }
+
+    .slots-container {
+      padding-left: 25px;
+      position: relative;
+      border-left: 2px solid var(--line-color);
+      margin-left: 15px;
+    }
+
+    .slot-wrapper {
+      position: relative;
+      margin-bottom: 8px;
+    }
+    .slot-wrapper::before {
+      content: '';
+      position: absolute;
+      left: -25px;
+      top: 50%;
+      width: 25px;
+      height: 2px;
+      background-color: var(--line-color);
+    }
+
+    /* Сами слоты */
+    .slot {
+      background-color: transparent;
+      border: 2px dashed var(--text-muted);
+      border-radius: var(--radius-sm);
+      padding: 10px 15px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      word-break: break-word;
+      user-select: none;
+    }
+    
+    /* Слот 1-го уровня (для Сложного режима) */
+    .category-slot {
+      background-color: var(--bg-main);
+      border: 2px dashed var(--accent);
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .slot-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .slot.highlight {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      transform: scale(1.02);
+    }
+
+    .slot.filled {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--success);
+      color: var(--text-main);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+      flex-direction: column;
+      align-items: stretch;
+      padding: 8px 15px;
+    }
+    
+    /* Заполненный слот 1-го уровня визуально маскируется под заголовок */
+    .slot.filled.category-slot-filled {
+      border-left: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-md);
+    }
+
+    .slot.error-anim {
+      animation: shake 0.4s ease;
+      background-color: var(--error-bg);
+      border-color: var(--error);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+
+    /* --- БАНК ТЕРМИНОВ (НИЖНЯЯ ПАНЕЛЬ) --- */
+    .bank-panel {
+      flex-shrink: 0;
+      height: 35vh;
+      min-height: 200px;
+      background-color: var(--bg-bank);
+      border-top: 1px solid var(--border);
+      box-shadow: var(--shadow-top);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: env(safe-area-inset-bottom, 0);
+      z-index: 20;
+    }
+
+    .bank-header {
+      padding: 12px 15px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .bank-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 15px;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .term-item {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+
+    .term-item:active { transform: scale(0.95); }
+
+    .term-item.selected {
+      background-color: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .victory-msg {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      text-align: center;
+      color: var(--success);
+      padding: 20px;
+    }
+    .victory-msg svg { width: 48px; height: 48px; margin-bottom: 10px; }
+    .victory-msg h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 15px; }
+    
+    .btn-next-victory {
+      background-color: var(--success);
+      color: #fff;
+      border: none;
+      padding: 10px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 99px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s;
+    }
+    .btn-next-victory:active { transform: scale(0.95); }
+
+  </style>
+</head>
+<body>
+
+  <!-- ИКОНКИ -->
+  <svg style="display: none;" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="icon-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+        <line x1="3" y1="9" x2="21" y2="9"></line>
+        <line x1="9" y1="21" x2="9" y2="9"></line>
+      </symbol>
+      <symbol id="icon-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="16" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+      </symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24"><path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18.75a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-1.5a.75.75 0 01.75-.75zM6.166 17.834a.75.75 0 00-1.06 1.06l1.59 1.591a.75.75 0 101.06-1.061l-1.59-1.59zM4.5 12a.75.75 0 01-.75.75H1.5a.75.75 0 010-1.5h2.25a.75.75 0 01.75.75zM6.166 6.166a.75.75 0 001.06-1.06l-1.59-1.59a.75.75 0 00-1.061 1.06l1.59 1.59z"/></symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 01.818.162z" clip-rule="evenodd"/></symbol>
+      <symbol id="icon-maximize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></symbol>
+      <symbol id="icon-minimize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path></symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></symbol>
+      <symbol id="icon-forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></symbol>
+      <symbol id="icon-backward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></symbol>
+    </defs>
+  </svg>
+
+  <!-- СТАРТОВЫЙ ЭКРАН -->
+  <div id="splash-screen">
+    <svg class="splash-icon"><use href="#icon-map"></use></svg>
+    <h1 class="splash-title">ТРЕНАЖЁР «ИНТЕЛЛЕКТ-КАРТА»</h1>
+    <p class="splash-desc">Выберите термин в банке снизу и нажмите на подходящее пустое место в схеме.</p>
+    <button class="btn-start" id="btn-start">Начать изучение</button>
+  </div>
+
+  <!-- ОСНОВНОЙ ИНТЕРФЕЙС -->
+  <div id="app-ui">
+    
+    <header class="header">
+      <div class="header-title-box">
+        <div class="header-title">Сборка плана</div>
+        <div class="header-subtitle" id="header-subtitle">Загрузка...</div>
+      </div>
+      <div class="header-controls">
+        <button class="btn-icon btn-nav-plan" id="btn-prev-plan" title="Предыдущий план">
+          <svg><use href="#icon-backward"></use></svg>
+        </button>
+        <button class="btn-icon btn-nav-plan" id="btn-skip-plan" title="Следующий план">
+          <svg><use href="#icon-forward"></use></svg>
+        </button>
+        <button class="btn-icon" id="btn-theme" title="Сменить тему">
+          <svg><use id="icon-theme-use" href="#icon-moon"></use></svg>
+        </button>
+        <button class="btn-icon btn-blue" id="btn-fullscreen" title="На весь экран">
+          <svg><use id="icon-fullscreen-use" href="#icon-maximize"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="instruction-bar" id="instruction-bar">
+      <div class="instruction-text" id="instruction">1. Нажмите на термин внизу. 2. Нажмите на пустой слот.</div>
+      <div class="mode-toggle">
+        <div class="mode-btn active" id="mode-easy">Легко</div>
+        <div class="mode-btn" id="mode-hard">Сложно</div>
+      </div>
+    </div>
+
+    <!-- РАБОЧАЯ ЗОНА: ДЕРЕВО ПЛАНА -->
+    <main class="workspace" id="workspace">
+      <!-- Генерируется динамически -->
+    </main>
+
+    <!-- БАНК ТЕРМИНОВ -->
+    <div class="bank-panel">
+      <div class="bank-header">
+        <span>Банк терминов (<span id="terms-left">0</span>)</span>
+      </div>
+      <div class="bank-items" id="bank-items">
+        <!-- Генерируется динамически -->
+      </div>
+      <div class="victory-msg" id="victory-msg">
+        <svg><use href="#icon-check"></use></svg>
+        <h3>План успешно собран!</h3>
+        <button class="btn-next-victory" id="btn-next-victory">
+          К следующему плану <svg><use href="#icon-forward"></use></svg>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // --- ЭКСПЕРТНАЯ БАЗА ДАННЫХ ПЛАНОВ: МИНИ-ВЕРСИЯ (8 планов) ---
+    // Строгие правила: среднее тире (–), строчная буква после двоеточия (кроме имен собственных), детальные справки.
+    const allPlans = [
+      {
+        title: "Типы обществ",
+        titleDesc: "Типология обществ представляет собой классификацию исторических этапов развития человечества по ряду важнейших критериев: от наличия письменности до уровня применяемых технологий и преобладающих ценностей.",
+        categories: [
+          {
+            title: "1. Типы обществ:",
+            desc: "Фундаментальные подходы макросоциологии к периодизации исторического процесса и систематизации различных цивилизаций.",
+            type: "interactive",
+            items: [
+              { text: "письменные и дописьменные", desc: "классификация, основанная на важнейшем коммуникативном критерии – наличии или отсутствии у народа закрепленной знаковой системы (письменности)." },
+              { text: "простые и сложные", desc: "классификация по уровню социальной структуры: простые не имеют расслоения и государства, сложные – характеризуются жесткой иерархией и управлением." },
+              { text: "традиционные, индустриальные, постиндустриальные", desc: "главная типология (теория стадий), базирующаяся на технологическом уровне, типе производства и доминирующем секторе экономики." }
+            ]
+          },
+          {
+            title: "2. Признаки традиционного общества:",
+            desc: "Характерные черты аграрного (доиндустриального) этапа исторического развития, основанного на обычаях и ручном труде.",
+            type: "interactive",
+            items: [
+              { text: "натуральное хозяйство", desc: "основа экономики – экстенсивное земледелие; продукты производятся преимущественно для удовлетворения собственных нужд, а не для продажи на рынке." },
+              { text: "религиозный характер культуры", desc: "мировоззрение людей полностью пронизано верой; религия и церковь жестко доминируют во всех сферах жизни и объясняют устройство мира." },
+              { text: "сословная структура и др.", desc: "жесткое деление общества на замкнутые группы с неравными правами, закрепленными в законе или традициях при крайне низкой социальной мобильности." }
+            ]
+          },
+          {
+            title: "3. Признаки индустриального общества:",
+            desc: "Особенности общества, возникшего в результате промышленной революции, внедрения машин и массового фабричного производства.",
+            type: "interactive",
+            items: [
+              { text: "капитал – основной фактор производства", desc: "для успешной экономики требуются колоссальные финансовые вложения и развитые средства производства (механизированные заводы и тяжелые станки)." },
+              { text: "рост класса пролетариата", desc: "резкое увеличение численности и политической силы наемных промышленных рабочих, трудящихся на крупных предприятиях." },
+              { text: "появление массовой культуры и др.", desc: "формирование стандартизированной, коммерческой культуры (кино, радио), доступной и понятной широким слоям стремительно растущего городского населения." }
+            ]
+          },
+          {
+            title: "4. Признаки постиндустриального общества:",
+            desc: "Характерные черты современного информационного этапа развития человечества, наступившего во второй половине XX века.",
+            type: "interactive",
+            items: [
+              { text: "информация – главный фактор производства", desc: "в экономике нового типа знания, базы данных и передовые научные разработки ценятся гораздо выше, чем заводские станки или физическое сырье." },
+              { text: "преобладание среднего класса", desc: "стирание резких границ между богатыми и бедными; большинство населения составляют высококвалифицированные специалисты, обеспечивающие стабильность." },
+              { text: "роботизация производства и др.", desc: "повсеместное внедрение высоких технологий, тотальная компьютеризация и вытеснение тяжелого физического труда человека автоматизированными системами." }
+            ]
+          }
+        ]
+      },
+      {
+        title: "Мышление человека",
+        titleDesc: "Мышление – это высший познавательный психический процесс, который заключается в активном, обобщенном и опосредованном отражении человеком объективной действительности в её закономерных связях.",
+        categories: [
+          { 
+            title: "1. Понятие мышления.", 
+            desc: "Способность человека к познанию существенных свойств и связей объектов, выходящих за рамки чувственной информации и практического опыта.", 
+            type: "static" 
+          },
+          {
+            title: "2. Особенности мышления:",
+            desc: "Специфические свойства мыслительного процесса, принципиально отличающие его от простого биологического (чувственного) восприятия мира.",
+            type: "interactive",
+            items: [
+              { text: "связь с речью и языком", desc: "неразрывное единство: мы мыслим словами и формулируем абстрактные идеи с помощью строгих логических конструкций языка." },
+              { text: "носит опосредованный характер", desc: "разум способен познавать скрытые свойства вещей косвенным путем, изучая другие объекты (например, узнавать температуру тела по шкале термометра)." },
+              { text: "носит избирательный характер и др.", desc: "мышление концентрирует внимание только на самых важных, существенных свойствах проблемы, целенаправленно отбрасывая случайные детали." }
+            ]
+          },
+          {
+            title: "3. Виды мышления:",
+            desc: "Классификация основных типов человеческого мышления в зависимости от формы, в которой решаются практические или теоретические задачи.",
+            type: "interactive",
+            items: [
+              { text: "предметно-действенное", desc: "исторически первая форма: мыслительная задача решается путем реального, физического манипулирования материальными предметами (характерно для маленьких детей)." },
+              { text: "наглядно-образное", desc: "мыслительный процесс опирается не на физические действия, а на устойчивые визуальные образы и представления об объектах, хранящиеся в памяти." },
+              { text: "словесно-логическое", desc: "высший уровень мышления человека: оперирование отвлеченными абстрактными понятиями, сложными формулами и научными концепциями." }
+            ]
+          },
+          {
+            title: "4. Формы мышления:",
+            desc: "Строгие логические структуры, в рамках которых выражается, существует и развивается человеческая мысль.",
+            type: "interactive",
+            items: [
+              { text: "понятие", desc: "исходная логическая мысль, фиксирующая самые существенные, общие и отличительные признаки целого класса объектов (например, понятие «государство»)." },
+              { text: "суждение", desc: "логическая форма, в которой с помощью понятий строго утверждается или отрицается наличие у предмета какого-либо признака («студент сдал экзамен»)." },
+              { text: "умозаключение", desc: "сложный логический процесс выведения совершенно нового знания (вывода) из последовательного анализа нескольких исходных суждений-посылок." }
+            ]
+          },
+          {
+            title: "5. Операции мышления:",
+            desc: "Конкретные, базовые умственные действия и нейронные механизмы, с помощью которых наш мозг активно обрабатывает поступающую информацию.",
+            type: "interactive",
+            items: [
+              { text: "анализ", desc: "мысленное, последовательное расчленение сложного, целостного объекта на его составные части для их раздельного и предельно детального изучения." },
+              { text: "синтез", desc: "мысленное объединение, конструирование из отдельных элементов, частей или признаков единого логического целого (создание новой всеобъемлющей концепции)." },
+              { text: "абстрагирование и др.", desc: "мысленное осознанное отвлечение от ряда несущественных свойств изучаемого предмета ради выделения его самого важного, ключевого признака." }
+            ]
+          }
+        ]
+      },
+      {
+        title: "Мировоззрение",
+        titleDesc: "Мировоззрение – это целостная система философских, научных, политических, нравственных и эстетических взглядов, определяющих отношение человека к окружающему миру и выступающих в качестве ориентиров его поведения.",
+        categories: [
+          { 
+            title: "1. Понятие «мировоззрение».", 
+            desc: "Целостное представление о природе, обществе, человеке, находящее выражение в системе ценностей и идеалов личности, социальной группы, общества.", 
+            type: "static" 
+          },
+          {
+            title: "2. Структура мировоззрения:",
+            desc: "Фундаментальные духовные элементы, из которых, словно из кирпичиков, складывается сложный внутренний мир человека и общества.",
+            type: "interactive",
+            items: [
+              { text: "убеждения", desc: "устойчивые, глубоко укоренившиеся в сознании взгляды, принципы и доктрины, ради которых человек готов активно действовать и отстаивать свою правоту." },
+              { text: "ценности", desc: "внутренние представления субъекта о том, что для него является святым, правильным и главным в жизни (идеалы добра, свободы, любви, гуманизма)." },
+              { text: "знания и др.", desc: "накопленная в памяти объективная (научная) или субъективная (житейская) информация о законах физики, устройстве общества и самом себе." }
+            ]
+          },
+          {
+            title: "3. Уровни мировоззрения:",
+            desc: "Разделение мировоззрения по степени глубины осмысления, логической обоснованности и способам получения информации о действительности.",
+            type: "interactive",
+            items: [
+              { text: "обыденно-практическое", desc: "низший уровень: формируется стихийно, основываясь на личном повседневном жизненном опыте, житейской мудрости, приметах и здравом смысле." },
+              { text: "теоретическое", desc: "высший уровень: формируется целенаправленно в ходе обучения и глубокого осмысления, строго опирается на науку, железную логику и философию." }
+            ]
+          },
+          {
+            title: "4. Функции мировоззрения:",
+            desc: "Огромное практическое значение и та реальная польза, которую устоявшаяся система взглядов приносит человеку в его повседневной деятельности.",
+            type: "interactive",
+            items: [
+              { text: "познавательная", desc: "помогает человеку систематизировать накопленные знания, критически осмысливать их и выстраивать в единую, непротиворечивую картину устройства мира." },
+              { text: "ценностно-ориентировочная", desc: "задает жесткую систему моральных координат, позволяя человеку в любой ситуации безошибочно отличать добро от зла, истинное от ложного." },
+              { text: "практическая и др.", desc: "выступает непосредственным внутренним руководством к действию: определяет методы, которыми человек будет решать проблемы и достигать жизненных целей." }
+            ]
+          },
+          {
+            title: "5. Виды мировоззрения:",
+            desc: "Исторические типы отношения к реальности, последовательно сменявшие друг друга или до сих пор параллельно сосуществующие в мировой культуре.",
+            type: "interactive",
+            items: [
+              { text: "мифологическое", desc: "исторически первый тип: опирается на сильные эмоции, фантазию и мифы, совершенно не разделяя человека и природные явления (одушевление стихий)." },
+              { text: "религиозное", desc: "опирается на безусловную, иррациональную веру в божественное начало, наличие могущественных сверхъестественных сил, создавших мир и управляющих им." },
+              { text: "научное и др.", desc: "опирается исключительно на экспериментальные доказательства, объективность, рациональность и строго подтвержденные законы природы и социальной жизни." }
+            ]
+          }
+        ]
+      },
+      {
+        title: "Рыночная экономика",
+        titleDesc: "Рыночная экономика – это система, основанная на принципах свободного предпринимательства, многообразия форм собственности на средства производства и конкурентного ценообразования.",
+        categories: [
+          { 
+            title: "1. Понятие «рыночная экономика».", 
+            desc: "Тип хозяйственной системы, в которой решения о том, что, как и для кого производить, принимаются самостоятельно независимыми производителями и потребителями.", 
+            type: "static" 
+          },
+          {
+            title: "2. Признаки рыночной экономики:",
+            desc: "Фундаментальные условия, без которых свободный рынок не сможет существовать.",
+            type: "interactive",
+            items: [
+              { text: "частная собственность на ресурсы и результаты производства", desc: "основа независимости бизнеса: фабрики, станки и прибыль принадлежат самим бизнесменам, а не государству." },
+              { text: "свободное ценообразование", desc: "цены не диктуются сверху приказами чиновников, а формируются стихийно под влиянием баланса спроса и предложения." },
+              { text: "конкуренция и др.", desc: "жесткая, постоянная борьба между производителями за кошельки покупателей, заставляющая их улучшать качество товаров." }
+            ]
+          },
+          {
+            title: "3. Достоинства рыночной экономики:",
+            desc: "Объективные экономические плюсы, сделавшие этот тип экономики самым успешным в истории.",
+            type: "interactive",
+            items: [
+              { text: "способность к саморегулированию", desc: "рынок работает как «невидимая рука», автоматически, без приказов устраняя дефицит и перепроизводство товаров." },
+              { text: "эффективное распределение ресурсов", desc: "капиталы и ресурсы направляются именно в те отрасли, продукция которых наиболее востребована людьми в данный момент." },
+              { text: "быстрое внедрение инноваций в производство др.", desc: "в погоне за сверхприбылью фирмы вынуждены первыми применять новейшие технологии и научные разработки." }
+            ]
+          },
+          {
+            title: "4. Недостатки рыночной экономики:",
+            desc: "Провалы рынка: серьезные системные проблемы, с которыми свободный рынок не может справиться самостоятельно.",
+            type: "interactive",
+            items: [
+              { text: "дифференциация доходов", desc: "рынок неизбежно порождает резкое социальное неравенство, деля общество на очень богатых капиталистов и крайне бедных людей." },
+              { text: "подверженность экономическим кризисам", desc: "свободный рынок развивается циклично, регулярно сталкиваясь с разрушительными спадами, банкротствами и депрессиями." },
+              { text: "возникновение инфляции, безработицы и др.", desc: "рынок не гарантирует людям право на труд и стабильность цен, создавая серьезную социальную напряженность." }
+            ]
+          }
+        ]
+      },
+      {
+        title: "Формы государства",
+        titleDesc: "Форма государства – это устройство политической организации общества, призванное обеспечить его стабильность и нормальное функционирование. Она включает три важнейших элемента.",
+        categories: [
+          { 
+            title: "1. Понятие формы государства.", 
+            desc: "Совокупность характеристик, определяющих способ организации и устройства государства, включающая форму правления, территориальное устройство и режим.", 
+            type: "static" 
+          },
+          {
+            title: "2. Элементы формы государства:",
+            desc: "Три фундаментальных критерия классификации любого государства в политологии.",
+            type: "interactive",
+            items: [
+              { text: "политический режим", desc: "совокупность методов и средств, с помощью которых осуществляется политическая власть (демократия, авторитаризм, тоталитаризм)." },
+              { text: "форма правления", desc: "способ организации высших органов государственной власти и порядок их формирования (монархия, республика)." },
+              { text: "форма государственно-территориального устройства", desc: "способ территориальной организации государства и распределение полномочий между центром и регионами." }
+            ]
+          },
+          {
+            title: "3. Виды политических режимов:",
+            desc: "Классификация режимов по степени политической свободы граждан.",
+            type: "interactive",
+            items: [
+              { text: "демократический", desc: "режим, при котором народ является единственным источником власти, а права человека надежно защищены законом." },
+              { text: "авторитарный", desc: "переходный режим: власть жестко контролирует политику, но оставляет гражданам экономическую и личную свободу." },
+              { text: "тоталитарный", desc: "жестокий режим, стремящийся к абсолютному (тотальному) контролю государства над всеми сферами жизни человека." }
+            ]
+          },
+          {
+            title: "4. Формы правления:",
+            desc: "Кто и как становится главой государства.",
+            type: "interactive",
+            items: [
+              { text: "монархия", desc: "форма правления, при которой верховная власть полностью или частично передается по наследству одному лицу (царю, королю)." },
+              { text: "республика", desc: "форма правления, при которой высшие органы власти (президент, парламент) избираются народом на строго определенный срок." }
+            ]
+          },
+          {
+            title: "5. Формы государственно-территориального устройства:",
+            desc: "Как территория страны делится на административные части.",
+            type: "interactive",
+            items: [
+              { text: "унитарное государство", desc: "единое, неделимое государство, регионы которого не обладают политической самостоятельностью и жестко подчиняются центру (Франция)." },
+              { text: "федеративное государство", desc: "государство, разделенное на субъекты (штаты, республики), обладающие значительной политической автономией и своими законами (РФ, США)." },
+              { text: "конфедерация", desc: "временный союз суверенных, абсолютно независимых государств, созданный для решения общих экономических или военных задач (СНГ, ЕС)." }
+            ]
+          }
+        ]
+      },
+      {
+        title: "Политические режимы",
+        titleDesc: "Политический режим – это совокупность средств и методов, с помощью которых государство осуществляет политическую власть и взаимодействует с обществом.",
+        categories: [
+          { 
+            title: "1. Понятие политического режима.", 
+            desc: "Совокупность средств и методов, с помощью которых государство осуществляет власть и регулирует отношения с обществом.", 
+            type: "static" 
+          },
+          {
+            title: "2. Виды политических режимов:",
+            desc: "Классификация режимов по степени политической свободы граждан.",
+            type: "interactive",
+            items: [
+              { text: "демократический", desc: "режим, при котором народ является единственным источником власти, а права человека надежно защищены законом." },
+              { text: "авторитарный", desc: "переходный режим: власть жестко контролирует политику, но оставляет гражданам экономическую и личную свободу." },
+              { text: "тоталитарный", desc: "жестокий режим, стремящийся к абсолютному (тотальному) контролю государства над всеми сферами жизни человека." }
+            ]
+          },
+          {
+            title: "3. Признаки демократии:",
+            desc: "Фундаментальные черты свободного общества.",
+            type: "interactive",
+            items: [
+              { text: "народ как источник власти", desc: "признание народа единственным законным носителем и источником высшей политической власти в государстве." },
+              { text: "реальное разделение властей", desc: "власть разделена на законодательную, исполнительную и судебную, чтобы предотвратить угрозу диктатуры." },
+              { text: "свободные конкурентные выборы и др.", desc: "граждане имеют реальную возможность выбирать власть из нескольких конкурирующих партий и независимых кандидатов." }
+            ]
+          },
+          {
+            title: "4. Признаки авторитаризма:",
+            desc: "Черты политического режима, промежуточного между демократией и тоталитаризмом.",
+            type: "interactive",
+            items: [
+              { text: "власть принадлежит одному лицу/группе лиц", desc: "страной правит диктатор, военная хунта или узкая политическая элита, не допускающая законной сменяемости власти." },
+              { text: "жесткий контроль над политической сферой", desc: "отсутствие реальной политической конкуренции, фиктивные выборы и недопущение реальной политической борьбы." },
+              { text: "ограничение деятельности оппозиции и др.", desc: "государство терпит только лояльную (системную) оппозицию, жестко пресекая любые попытки свергнуть правящую элиту." }
+            ]
+          },
+          {
+            title: "5. Признаки тоталитарного режима:",
+            desc: "Черты самого репрессивного политического режима в истории (фашизм, сталинизм).",
+            type: "interactive",
+            items: [
+              { text: "однопартийность", desc: "абсолютная монополия одной правящей партии, полностью сросшейся с государственным аппаратом; другие партии запрещены." },
+              { text: "тотальный контроль государства над всеми сферами жизни", desc: "государство контролирует не только политику, но и экономику, науку, искусство и даже личную жизнь граждан." },
+              { text: "массовый террор и репрессии и др.", desc: "систематическое запугивание населения карательными органами, создание тайной полиции и преследование инакомыслящих." }
+            ]
+          }
+        ]
+      },
+      {
+        title: "Конституция РФ в системе нормативно-правовых актов",
+        titleDesc: "Конституция РФ – это Основной закон государства, обладающий высшей юридической силой и устанавливающий основы конституционного строя, права и свободы человека и гражданина, устройство государства.",
+        categories: [
+          { 
+            title: "1. Понятие Конституции РФ.", 
+            desc: "Основной закон Российской Федерации, обладающий высшей юридической силой и закрепляющий основы конституционного строя и статус личности.", 
+            type: "static" 
+          },
+          {
+            title: "2. Признаки Конституции РФ:",
+            desc: "Уникальные юридические черты, которые выделяют Конституцию среди всех остальных законов страны.",
+            type: "interactive",
+            items: [
+              { text: "высшая юридическая сила", desc: "ни один федеральный или региональный закон, указ Президента или иной акт не может противоречить нормам Конституции РФ." },
+              { text: "особая охрана", desc: "Президент РФ является гарантом Конституции, а Конституционный Суд жестко следит за соблюдением ее положений." },
+              { text: "верховенство в правовой системе и др.", desc: "Конституция является главным ядром всей правовой системы государства, базой для всего текущего нормотворчества." }
+            ]
+          },
+          {
+            title: "3. Функции Конституции РФ:",
+            desc: "Важнейшая политическая и правовая роль Основного закона в жизни страны.",
+            type: "interactive",
+            items: [
+              { text: "юридическая (выступает основой правовой системы РФ)", desc: "Конституция прямо инициирует принятие новых законов и кодексов, устанавливая для них строгие правовые рамки." },
+              { text: "учредительная (узаконивает институты общества и государства)", desc: "Конституция юридически создает само государство, форму его правления, государственные символы и высшие органы власти." },
+              { text: "идеологическая (закрепляет систему ценностей российского государства) и др.", desc: "Конституция закрепляет базовые ценности нашего общества: демократию, права человека, патриотизм и социальное равенство." }
+            ]
+          },
+          {
+            title: "4. Структура Конституции РФ:",
+            desc: "Внутреннее логическое строение текста Основного закона страны.",
+            type: "interactive",
+            items: [
+              { text: "преамбула", desc: "вступительная часть, в которой провозглашаются высшие ценности, цели и исторические мотивы принятия Конституции народом." },
+              { text: "раздел 1", desc: "основная часть документа, состоящая из 9 глав, закрепляющих основы строя, права граждан и полномочия властей." },
+              { text: "раздел 2", desc: "заключительные и переходные положения: определяет порядок вступления Конституции в силу и замену старых законов." }
+            ]
+          },
+          { 
+            title: "5. Процедура внесения поправок в Конституцию РФ.", 
+            desc: "Конституцию нельзя изменить простым голосованием в Думе. Для изменения глав 1, 2 и 9 требуется созыв специального Конституционного Собрания, а для других глав – одобрение Советом Федерации и региональными парламентами.", 
+            type: "static" 
+          }
+        ]
+      },
+      {
+        title: "Российская Федерация: форма государства",
+        titleDesc: "Форма государства в России закреплена в статье 1 Конституции РФ: это демократическое федеративное правовое государство с республиканской формой правления.",
+        categories: [
+          { 
+            title: "1. Понятие формы государства.", 
+            desc: "Устройство политической организации общества, определяющее политический режим, форму правления и территориальное устройство.", 
+            type: "static" 
+          },
+          {
+            title: "2. Характеристики РФ:",
+            desc: "Три фундаментальных элемента формы Российского государства, закрепленные в Конституции.",
+            type: "interactive",
+            items: [
+              { text: "демократический политический режим", desc: "Россия гарантирует свободу слова, политический плюрализм и признает народ единственным источником власти." },
+              { text: "республиканская форма правления", desc: "высшие органы государственной власти (Президент, Государственная Дума) избираются гражданами на строго определенный срок." },
+              { text: "федеративное государственно-территориальное устройство", desc: "страна разделена на равноправные субъекты (республики, края, области), обладающие значительной автономией." }
+            ]
+          },
+          {
+            title: "3. РФ как демократическое государство:",
+            desc: "Механизмы, с помощью которых в России обеспечивается власть народа.",
+            type: "interactive",
+            items: [
+              { text: "народ как источник власти", desc: "суверенитет народа: граждане управляют страной через выборы, референдумы и систему государственных органов." },
+              { text: "гарантии прав и свобод граждан", desc: "Конституция закрепляет и защищает личные, политические и социально-экономические права каждого человека." },
+              { text: "идеологическое многообразие и др.", desc: "государство запрещает цензуру и гарантирует гражданам право свободно выбирать и выражать свои политические убеждения." }
+            ]
+          },
+          {
+            title: "4. РФ как республика:",
+            desc: "Конституционные принципы выборности и сменяемости власти.",
+            type: "interactive",
+            items: [
+              { text: "выборность главы государства, представительного органа", desc: "Президент и депутаты парламента не могут передать свою власть по наследству, они обязаны регулярно переизбираться." },
+              { text: "Президент РФ избирается на 6 лет", desc: "строго ограниченный срок полномочий главы государства, гарантирующий стабильность и сменяемость руководства." },
+              { text: "Государственная Дума РФ избирается на 5 лет", desc: "срок полномочий нижней палаты парламента, представляющей интересы всех граждан при принятии законов." },
+              { text: "предусмотрена ответственность Президента РФ и др.", desc: "Парламент имеет право отрешить Президента от должности (импичмент) в случае государственной измены или тяжкого преступления." }
+            ]
+          },
+          {
+            title: "5. РФ как федеративное государство:",
+            desc: "Принципы сосуществования федерального центра и многочисленных регионов России.",
+            type: "interactive",
+            items: [
+              { text: "равноправие субъектов", desc: "все регионы (от огромного Красноярского края до маленькой республики) имеют абсолютно равные права во взаимоотношениях с Москвой." },
+              { text: "государственная целостность", desc: "несмотря на деление на субъекты, Россия является единой страной; сепаратизм и выход субъектов из состава РФ запрещены." },
+              { text: "разграничение полномочий между федеральным центром и субъектами и др.", desc: "Конституция четко делит задачи: Москва решает вопросы армии и внешних границ, а регионы – вопросы местного самоуправления." }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // --- ЛОГИКА ИНТЕРФЕЙСА ---
+    const htmlEl = document.documentElement;
+    const splashScreen = document.getElementById('splash-screen');
+    const appUi = document.getElementById('app-ui');
+    const btnStart = document.getElementById('btn-start');
+    const btnTheme = document.getElementById('btn-theme');
+    const btnFullscreen = document.getElementById('btn-fullscreen');
+    
+    // Кнопки навигации
+    const btnSkipPlan = document.getElementById('btn-skip-plan');
+    const btnPrevPlan = document.getElementById('btn-prev-plan');
+    const btnNextVictory = document.getElementById('btn-next-victory');
+    
+    const workspaceContainer = document.getElementById('workspace');
+    const bankContainer = document.getElementById('bank-items');
+    const termsLeftEl = document.getElementById('terms-left');
+    const victoryMsg = document.getElementById('victory-msg');
+    const instruction = document.getElementById('instruction');
+    const subtitleEl = document.getElementById('header-subtitle');
+
+    let currentTheme = 'light';
+    let currentMode = 'easy'; // 'easy' - только подпункты, 'hard' - 1 и 2 уровень
+    let currentPlanIndex = 0;
+    let bankTerms = [];
+    let selectedTermId = null;
+    let audioCtx = null;
+    let hasInteracted = false;
+
+    // Аудио движок (Приятный "Дзинь")
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playSuccessSound() {
+      if (!audioCtx) return;
+      try {
+        const playBell = (freq, delay) => {
+          const osc = audioCtx.createOscillator();
+          const gainNode = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          
+          gainNode.gain.setValueAtTime(0, audioCtx.currentTime + delay);
+          gainNode.gain.linearRampToValueAtTime(0.3, audioCtx.currentTime + delay + 0.02);
+          gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + 0.6);
+          
+          osc.connect(gainNode);
+          gainNode.connect(audioCtx.destination);
+          
+          osc.start(audioCtx.currentTime + delay);
+          osc.stop(audioCtx.currentTime + delay + 0.6);
+        };
+        
+        playBell(1046.50, 0); // Нота C6
+        playBell(1318.51, 0); // Нота E6
+      } catch(e) { console.warn("Audio error", e); }
+    }
+
+    window.toggleInfo = function(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('active');
+    };
+
+    // Переключение режимов
+    document.getElementById('mode-easy').addEventListener('click', () => {
+       if (currentMode === 'easy') return;
+       currentMode = 'easy';
+       document.getElementById('mode-easy').classList.add('active');
+       document.getElementById('mode-hard').classList.remove('active');
+       loadPlan(currentPlanIndex);
+    });
+
+    document.getElementById('mode-hard').addEventListener('click', () => {
+       if (currentMode === 'hard') return;
+       currentMode = 'hard';
+       document.getElementById('mode-hard').classList.add('active');
+       document.getElementById('mode-easy').classList.remove('active');
+       loadPlan(currentPlanIndex);
+    });
+
+    // --- ГЕНЕРАЦИЯ ПЛАНА ---
+    function loadPlan(index) {
+      const plan = allPlans[index];
+      
+      subtitleEl.textContent = `План ${index + 1} из ${allPlans.length}: ${plan.title}`;
+      
+      let wsHTML = `
+        <div class="tree-root">
+          ${plan.title}
+          <button class="info-toggle" onclick="toggleInfo('info-main')" title="Что это?">
+            <svg><use href="#icon-info"></use></svg>
+          </button>
+        </div>
+        <div class="info-panel root-info" id="info-main">${plan.titleDesc}</div>
+        <div class="tree-container">
+      `;
+
+      bankTerms = [];
+      let termIdCounter = 1; // Защита от бага нуля
+
+      plan.categories.forEach((cat, catIndex) => {
+        const catId = `cat-${index}-${catIndex}`;
+        const catRootId = `root-${index}-${catIndex}`;
+        
+        wsHTML += `<div class="tree-category">`;
+
+        // В сложном режиме ВСЕ пункты первого уровня становятся слотами
+        if (currentMode === 'hard') {
+            let cleanTitle = cat.title.replace(/^\d+\.\s*/, '').replace(/[:.]$/, '');
+            // Переводим первую букву в строчную
+            cleanTitle = cleanTitle.charAt(0).toLowerCase() + cleanTitle.slice(1);
+            
+            const tId = termIdCounter++;
+            
+            bankTerms.push({
+                id: tId,
+                cat: catRootId,
+                text: cleanTitle,
+                desc: cat.desc || '',
+                fullTitle: cat.title,
+                isLevel1: true
+            });
+            
+            wsHTML += `
+              <div class="category-title-wrapper">
+                <div class="slot category-slot" data-cat="${catRootId}" data-filled="false">Пункт 1 уровня</div>
+              </div>
+            `;
+        } else {
+            // В легком режиме пункты 1 уровня отображаются статично
+            wsHTML += `
+              <div class="category-title">
+                ${cat.title}
+                ${cat.desc ? `<button class="info-toggle" onclick="toggleInfo('info-${catId}')" title="Справка"><svg><use href="#icon-info"></use></svg></button>` : ''}
+              </div>
+              ${cat.desc ? `<div class="info-panel" id="info-${catId}">${cat.desc}</div>` : ''}
+            `;
+        }
+
+        // Подпункты всегда генерируются как слоты (если они есть)
+        if (cat.type === 'interactive' && cat.items) {
+          wsHTML += `<div class="slots-container">`;
+          cat.items.forEach(item => {
+            const tId = termIdCounter++;
+            bankTerms.push({
+              id: tId,
+              cat: catId,
+              text: item.text,
+              desc: item.desc,
+              isLevel1: false
+            });
+            wsHTML += `
+              <div class="slot-wrapper">
+                <div class="slot" data-cat="${catId}" data-filled="false">Подпункт</div>
+              </div>
+            `;
+          });
+          wsHTML += `</div>`;
+        }
+        wsHTML += `</div>`;
+      });
+
+      wsHTML += `</div>`;
+      workspaceContainer.innerHTML = wsHTML;
+
+      // Перемешиваем банк
+      bankTerms.sort(() => Math.random() - 0.5);
+      
+      // Сброс UI (Инструкция остается скрытой, если пользователь уже взаимодействовал)
+      selectedTermId = null;
+      victoryMsg.style.display = 'none';
+      bankContainer.style.display = 'flex';
+
+      renderBank();
+      bindSlotEvents();
+    }
+
+    // Навигация по планам
+    function loadNextPlan() {
+      currentPlanIndex = (currentPlanIndex + 1) % allPlans.length;
+      loadPlan(currentPlanIndex);
+    }
+    
+    function loadPrevPlan() {
+      currentPlanIndex = (currentPlanIndex - 1 + allPlans.length) % allPlans.length;
+      loadPlan(currentPlanIndex);
+    }
+
+    btnSkipPlan.addEventListener('click', () => {
+      initAudio();
+      loadNextPlan();
+    });
+
+    btnPrevPlan.addEventListener('click', () => {
+      initAudio();
+      loadPrevPlan();
+    });
+
+    btnNextVictory.addEventListener('click', () => {
+      loadNextPlan();
+    });
+
+    // --- ЛОГИКА ИГРЫ ---
+    function renderBank() {
+      bankContainer.innerHTML = '';
+      termsLeftEl.textContent = bankTerms.length;
+
+      if (bankTerms.length === 0) {
+        bankContainer.style.display = 'none';
+        victoryMsg.style.display = 'flex';
+        return;
+      }
+
+      bankTerms.forEach(term => {
+        const div = document.createElement('div');
+        div.className = `term-item ${selectedTermId === term.id ? 'selected' : ''}`;
+        div.textContent = term.text;
+        div.dataset.id = term.id;
+        div.addEventListener('click', () => selectTerm(term.id));
+        bankContainer.appendChild(div);
+      });
+    }
+
+    function selectTerm(id) {
+      if (!hasInteracted) {
+        hasInteracted = true;
+        document.getElementById('instruction').classList.add('hidden');
+        document.getElementById('instruction-bar').classList.add('compact');
+      }
+
+      if (selectedTermId === id) {
+        selectedTermId = null;
+      } else {
+        selectedTermId = id;
+      }
+      
+      renderBank();
+      
+      const slots = document.querySelectorAll('.slot');
+      slots.forEach(slot => {
+        if (slot.dataset.filled === "false") {
+          slot.classList.toggle('highlight', selectedTermId !== null);
+        }
+      });
+    }
+
+    function bindSlotEvents() {
+      const slots = document.querySelectorAll('.slot');
+      slots.forEach(slot => {
+        slot.addEventListener('click', () => {
+          if (!hasInteracted) {
+            hasInteracted = true;
+            document.getElementById('instruction').classList.add('hidden');
+            document.getElementById('instruction-bar').classList.add('compact');
+          }
+
+          // Возврат в банк
+          if (slot.dataset.filled === "true") {
+            const returnedTerm = {
+              id: parseInt(slot.dataset.termId),
+              cat: slot.dataset.cat,
+              text: slot.dataset.originalText,
+              desc: slot.dataset.desc,
+              fullTitle: slot.dataset.fullTitle,
+              isLevel1: slot.dataset.isLevel1 === "true"
+            };
+            bankTerms.push(returnedTerm);
+            
+            slot.dataset.filled = "false";
+            slot.dataset.termId = "";
+            slot.dataset.desc = "";
+            slot.dataset.originalText = "";
+            slot.dataset.fullTitle = "";
+            slot.dataset.isLevel1 = "";
+            
+            const isLevel1Slot = slot.classList.contains('category-slot');
+            slot.textContent = isLevel1Slot ? "Пункт 1 уровня" : "Подпункт";
+            slot.className = isLevel1Slot ? "slot category-slot" : "slot"; 
+            
+            const panel = slot.parentNode.querySelector('.info-panel');
+            if (panel) panel.remove();
+            
+            renderBank();
+            if(navigator.vibrate) navigator.vibrate(20);
+            return;
+          }
+
+          if (selectedTermId === null) return;
+
+          const termObj = bankTerms.find(t => t.id === selectedTermId);
+          
+          if (slot.dataset.cat === termObj.cat) {
+            // УСПЕХ
+            slot.dataset.originalText = termObj.text;
+            slot.dataset.fullTitle = termObj.fullTitle || "";
+            slot.dataset.isLevel1 = termObj.isLevel1 || false;
+            
+            if (termObj.isLevel1) {
+              slot.innerHTML = `
+                <div class="slot-content">
+                  <span class="slot-text">${termObj.fullTitle}</span>
+                  ${termObj.desc ? `<button class="info-toggle" title="Посмотреть определение"><svg><use href="#icon-info"></use></svg></button>` : ''}
+                </div>
+              `;
+              slot.className = "slot filled category-slot-filled"; 
+            } else {
+              slot.innerHTML = `
+                <div class="slot-content">
+                  <span class="slot-text">${termObj.text}</span>
+                  ${termObj.desc ? `<button class="info-toggle" title="Посмотреть определение"><svg><use href="#icon-info"></use></svg></button>` : ''}
+                </div>
+              `;
+              slot.className = "slot filled"; 
+            }
+            
+            slot.dataset.filled = "true";
+            slot.dataset.termId = termObj.id;
+            slot.dataset.desc = termObj.desc;
+            
+            if (termObj.desc) {
+              const infoPanel = document.createElement('div');
+              infoPanel.className = 'info-panel';
+              infoPanel.textContent = termObj.desc;
+              slot.parentNode.appendChild(infoPanel);
+
+              const btnInfo = slot.querySelector('.info-toggle');
+              if(btnInfo) {
+                btnInfo.addEventListener('click', (e) => {
+                  e.stopPropagation();
+                  infoPanel.classList.toggle('active');
+                });
+              }
+            }
+
+            playSuccessSound();
+            if (navigator.vibrate) navigator.vibrate(30);
+            
+            bankTerms = bankTerms.filter(t => t.id !== selectedTermId);
+            selectedTermId = null;
+            
+            slots.forEach(s => s.classList.remove('highlight'));
+            renderBank();
+          } else {
+            // ОШИБКА
+            slot.classList.remove('highlight');
+            slot.classList.remove('error-anim');
+            void slot.offsetWidth; 
+            slot.classList.add('error-anim');
+            if(navigator.vibrate) navigator.vibrate([50, 100]); 
+          }
+        });
+      });
+    }
+
+    // --- СИСТЕМНЫЕ ФУНКЦИИ ---
+    function requestFullScreenSafe() {
+      try {
+        if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+          // Безопасный вызов полноэкранного режима, исключающий падение в Safari/iOS
+          if (htmlEl.requestFullscreen) {
+            const req = htmlEl.requestFullscreen();
+            if (req && typeof req.catch === 'function') req.catch(() => {});
+          } else if (htmlEl.webkitRequestFullscreen) {
+            htmlEl.webkitRequestFullscreen(); 
+          }
+        }
+      } catch (e) {
+        console.warn("Fullscreen API не поддерживается:", e);
+      }
+    }
+
+    function toggleFullScreen() {
+      try {
+        if (!document.fullscreenElement && !document.webkitFullscreenElement) requestFullScreenSafe();
+        else {
+          if (document.exitFullscreen) document.exitFullscreen();
+          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        }
+      } catch (e) {}
+    }
+
+    btnStart.addEventListener('click', () => {
+      try {
+        initAudio();
+        requestFullScreenSafe();
+      } catch (e) {
+        console.error("Ошибка инициализации:", e);
+      }
+      
+      splashScreen.classList.add('hidden');
+      setTimeout(() => {
+        splashScreen.style.display = 'none';
+        appUi.classList.add('visible');
+        loadPlan(currentPlanIndex);
+      }, 500);
+    });
+
+    btnFullscreen.addEventListener('click', toggleFullScreen);
+
+    const updateFullscreenIcon = () => {
+      const isFull = document.fullscreenElement || document.webkitFullscreenElement;
+      document.getElementById('icon-fullscreen-use').setAttribute('href', isFull ? '#icon-minimize' : '#icon-maximize');
+    };
+    document.addEventListener('fullscreenchange', updateFullscreenIcon);
+    document.addEventListener('webkitfullscreenchange', updateFullscreenIcon);
+
+    btnTheme.addEventListener('click', () => {
+      currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+      htmlEl.setAttribute('data-theme', currentTheme);
+      document.getElementById('icon-theme-use').setAttribute('href', currentTheme === 'light' ? '#icon-moon' : '#icon-sun');
+    });
+
+  </script>
+</body>
+</html>
